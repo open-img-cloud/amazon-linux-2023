@@ -20,10 +20,10 @@
   <a href="https://github.com/open-img-cloud/amazon-linux-2023/issues">Report an issue</a>
 </p>
 
-Amazon Linux 2023 cloud image (qcow2) for **OpenStack** and **Proxmox**: the official AWS KVM
-image with kernel 6.1, verified, made ready for both clouds with the same rules as every
-[openimages.cloud](https://openimages.cloud) image, signed with Sigstore cosign and boot-tested
-on a real OpenStack before it is published.
+Amazon Linux 2023 cloud image (qcow2) for **OpenStack** and **Proxmox**: the official AWS KVM image
+with kernel 6.1, verified, made ready for both clouds with the same rules as every
+[openimages.cloud](https://openimages.cloud) image, signed with Sigstore cosign and boot-tested on a
+real OpenStack before it becomes the `latest/` version.
 
 ## At a glance
 
@@ -88,14 +88,13 @@ cosign verify-blob "$F" --bundle "$F.bundle" \
 
 On top of the official image, and nothing else:
 
+- installs `qemu-guest-agent` (filesystem freeze for snapshots, IP reporting);
 - adds the openimages.cloud cloud-init policy: config drive read first, then the metadata
   service; no root login, no SSH password;
 - cleans package caches and machine identity so every instance starts fresh.
 
 The upstream image already ships cloud-init, OpenSSH, a serial console and the `ec2-user`
-default user; they are left as they are. `qemu-guest-agent` is not included: the package is
-missing from the dnf snapshot the upstream image points at. Install it after deployment
-(`dnf install qemu-guest-agent`, against a current repository) if you need it.
+default user; they are left as they are.
 
 Every release must pass the same [runtime contract](https://openimages.cloud/quality/) on
 OpenStack: SSH with the injected key, cloud-init finished, DNS, hostname, root filesystem grown,
